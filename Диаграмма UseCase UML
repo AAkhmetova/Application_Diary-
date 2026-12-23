@@ -1,0 +1,68 @@
+@startuml
+title Детализированная диаграмма Use Case приложения "Дневник"
+left to right direction
+
+'Основные и системные актеры
+actor "Ученик" as pupil
+actor "Преподаватель" as teacher
+actor "Администратор ОУ" as admin
+
+
+rectangle "Приложение Дневник" {
+	usecase "Расписание" as Schedule
+	usecase "Онлайн-трансляция занятия" as Translation
+	usecase "Материалы курса" as Cours_mat
+	usecase "Домашние задания" as Home_work
+	usecase "Табель" as Report
+	usecase "Персональный табель успеваемости" as Report_card_pers
+	usecase "Групповой табель успеваемости и посещений" as Report_card_group
+	usecase "Тестирование" as Exams
+	usecase "Обращения" as Appeals
+	usecase "Запись занятия" as Record
+	usecase "Регистрация пользователя" as Reg_and_enter
+}
+
+database "База данных" as db
+
+Report_card_pers ..> Report : <<extend>> 
+Report_card_group ..> Report : <<extend>> 
+Cours_mat ..> Record : <<include>>
+Schedule ..> Translation: <<include>>
+Schedule ..> Exams: <<include>>
+
+
+'Связи Ученика
+pupil --> Reg_and_enter
+pupil --> Schedule
+pupil --> Report_card_pers
+pupil --> Cours_mat
+pupil --> Home_work
+pupil --> Appeals
+
+
+'Связи Преподавателя
+teacher --> Reg_and_enter
+teacher --> Schedule
+teacher --> Report_card_group
+teacher --> Cours_mat
+teacher --> Home_work
+teacher --> Appeals
+
+
+'Связи Администратора
+admin --> Reg_and_enter
+admin --> Schedule
+admin --> Report
+admin --> Cours_mat
+admin --> Appeals
+
+'Связи с базой данных
+db <-- Reg_and_enter
+db <-- Schedule
+db <-- Report
+db <-- Cours_mat
+db <-- Home_work
+db <-- Appeals
+
+
+@enduml
